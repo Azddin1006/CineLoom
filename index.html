@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineLoom</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/5977/5977585.png">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+    :root {
+        --bg-color: #000;
+        --text-color: #fff;
+        --accent-color: #e50914;
+        --card-bg: #111;
+    }
+    body.light {
+        --bg-color: #f5f5f5;
+        --text-color: #000;
+        --accent-color: #e50914;
+        --card-bg: #fff;
+    }
+    body {
+        margin: 0;
+        font-family: 'Orbitron', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background 0.4s, color 0.4s;
+    }
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background: rgba(0,0,0,0.8);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .logo {
+        font-size: 1.8rem;
+        color: var(--accent-color);
+    }
+    .controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .toggle-btn {
+        font-size: 1.5rem;
+        background: none;
+        border: none;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    .toggle-btn:hover { transform: rotate(20deg); }
+    .menu-btn {
+        font-size: 1.5rem;
+        background: none;
+        border: none;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+    .side-menu {
+        position: fixed;
+        top: 0; left: -250px;
+        width: 250px;
+        height: 100%;
+        background: var(--card-bg);
+        box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+        padding: 20px;
+        transition: left 0.3s ease;
+        z-index: 1500;
+    }
+    .side-menu.open { left: 0; }
+    .side-menu a {
+        display: block;
+        color: var(--text-color);
+        text-decoration: none;
+        margin: 15px 0;
+        font-size: 1.2rem;
+    }
+    .movie-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .movie-card {
+        background: var(--card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+    .movie-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+    .movie-card:hover { transform: scale(1.05); }
+    .search-bar {
+        width: 100%;
+        padding: 10px;
+        font-size: 1rem;
+        border: none;
+        outline: none;
+        background: var(--card-bg);
+        color: var(--text-color);
+    }
+    .telegram-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--accent-color);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+<body>
+    <header>
+        <div class="logo">CineLoom</div>
+        <div class="controls">
+            <input type="text" class="search-bar" placeholder="Search movies...">
+            <button class="toggle-btn" id="themeToggle">☀</button>
+            <button class="menu-btn" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <div class="side-menu" id="sideMenu">
+        <a href="#">Anime</a>
+        <a href="#">Cartoons</a>
+        <a href="#">Movies</a>
+        <a href="#">Horror</a>
+    </div>
+
+    <main>
+        <div class="movie-grid" id="movieGrid">
+            <div class="movie-card"><img src="https://i.imgur.com/8UG2R9k.jpg"><p>Naruto Movie</p></div>
+            <div class="movie-card"><img src="https://i.imgur.com/VdH0EmT.jpg"><p>Spider-Man</p></div>
+            <div class="movie-card"><img src="https://i.imgur.com/XRkLx3R.jpg"><p>Avengers</p></div>
+            <div class="movie-card"><img src="https://i.imgur.com/nWFPJPc.jpg"><p>Demon Slayer</p></div>
+            <div class="movie-card"><img src="https://i.imgur.com/F8k6BBl.jpg"><p>Batman</p></div>
+            <div class="movie-card"><img src="https://i.imgur.com/vl2mduK.jpg"><p>Frozen</p></div>
+        </div>
+    </main>
+
+    <a href="https://t.me/Kinnng_Tutorials" target="_blank">
+        <button class="telegram-btn">✈</button>
+    </a>
+
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        themeToggle.textContent = document.body.classList.contains('light') ? '🌙' : '☀';
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sideMenu = document.getElementById('sideMenu');
+    menuToggle.addEventListener('click', () => {
+        sideMenu.classList.toggle('open');
+    });
+
+    const searchBar = document.querySelector('.search-bar');
+    const movieGrid = document.getElementById('movieGrid');
+    searchBar.addEventListener('input', e => {
+        const term = e.target.value.toLowerCase();
+        document.querySelectorAll('.movie-card').forEach(card => {
+            card.style.display = card.textContent.toLowerCase().includes(term) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>
